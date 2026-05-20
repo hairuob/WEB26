@@ -1,0 +1,19 @@
+body {
+    background-color: blanchedalmond;
+}
+
+.nav {
+    list-style: none;
+    text-align: center;
+}
+
+.nav li {
+    display: inline;
+    margin-right: 20px;
+}
+.copy {
+    text-align: center;
+    color: rgb(14, 55, 91);
+    font-size: 25px;
+    background-color: bisque;
+}

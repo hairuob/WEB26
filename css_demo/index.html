@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hairuo | CSS Demo</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        #red-text {
+            color:red;
+            font-family: verdana;
+        }
+
+        #multi-text {
+            color:cornflowerblue;
+            text-align: center;
+            font-size: 25px;
+            font-family: verdana;
+        }
+
+        .multi-line {
+            color:rgb(143, 124, 82);
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+        }
+    </style>
+</head>
+<body>
+
+    <ul class="nav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+    </ul>
+
+    <h1 style="text-align: center; font-family: verdana;">Hairuo | CSS Demo</h1>
+    <h2 style="text-align: center; font-family: verdana;">3 ways to add CSS to a webpage</h2>
+    <h3 style="font-family: verdana;">1. Inline CSS</h3>
+    <p style="color: brown; font-family: verdana;">This text is brown!</p>
+    <p style="text-align: center; font-family: verdana;">This text is centered!</p>
+    <p style="color: brown; text-align: right; font-family: verdana;">This text is brown and right-aligned!</p>
+
+    <h3 style="font-family: verdana;">2. Internal styling</h3>
+    <p id="red-text">I want this text to be red</p>
+    <p id="multi-text">I want this text to be blue, centered, and 25px</p>
+    <p class="multi-line">This is part of a class</p>
+    <h4 class="multi-line">so is this</h4>
+    <h2 class="multi-line">and so is this</h2>
+
+    <h2>This is how we use divs and spans.</h2>
+    <div class="copy">
+        <p>This paragraph is part of a div</p>
+        <p>So is this one</p>
+        <img src="images/cat.png">
+        <p>This is my cat, Yogurt</p>
+    </div>
+</body>
+</html>
+<! id = can only use once
+    # represents an id
+    
+    you can use a class multiple times
+    . represents a class
+    
+    Inline CSS will always work first before Internal and External.
+    >
