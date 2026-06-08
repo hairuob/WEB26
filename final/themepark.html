@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Theme Park</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<style>
+    .rotating-img {
+        animation: spin 10s linear infinite;
+    }
+
+    @keyframes spin {
+        0% {
+            transform: rotate(0deg);
+        }
+
+        100% {
+            transform: rotate(360deg);
+        }
+    } 
+
+    .part {
+        margin-top: -310px;
+        margin-left: 460px;
+    }
+
+</style>
+<body>
+
+    <div class="container">
+        <ul class="nav">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="fortuneteller.html">Fortune Teller</a></li>
+            <li><a href="reactiontest.html">Reaction Test</a></li>
+            <li><a href="snackshack.html">Snack Shack</a></li>
+            <li><a href="themepark.html">Theme Park</a></li>
+        </ul>
+    </div>
+
+    <h1 class="title">Theme Park</h1>
+
+    <p class="text">Oh look... a pineapple ferris wheel.</p>
+
+    <div class="center-this">
+        <img src="images/pineapplering.png" alt="Pineapple ring" height="450px" class="rotating-img">
+    </div>
+
+    <div class="img-container">
+        <img src="images/ferriswheelpart.png" alt="Ferris wheel part" class="part" height="400px" style="cursor: pointer;" onclick="alert('Woah, careful. This pineapple is kind of fragile, you know.')">
+    </div>
+
+    <p class="text" style="text-align: right;">Kind of lame, I know.</p>
+
+</body>
+</html>

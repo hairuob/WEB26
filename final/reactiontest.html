@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reaction Test</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<style>
+    #area {
+        background-color: rgb(213, 204, 197);
+        color: white;
+        border-radius: 50px;
+        width: 100%;
+        max-width: 600px;
+        height: 350px;
+        margin: 20px auto;
+        cursor: pointer;
+        font-family: Verdana, Geneva, Tahoma, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-weight: bold;
+    }
+    #result {
+        font-weight: bold;
+        color: #2c3e50;
+        font-family: Verdana, Geneva, Tahoma, sans-serif;
+    }
+</style>
+<body>
+    <div class="container">
+        <ul class="nav">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="fortuneteller.html">Fortune Teller</a></li>
+            <li><a href="reactiontest.html">Reaction Test</a></li>
+            <li><a href="snackshack.html">Snack Shack</a></li>
+            <li><a href="themepark.html">Theme Park</a></li>
+        </ul>
+    </div>
+
+    <h1 class="title">Reaction Test</h1>
+
+    <div id="area" onclick="startGame()">
+        Click to start!
+    </div>
+    <div id="result">
+        Time:
+    </div>
+
+    <script>
+        const testArea = document.getElementById('area');
+        const displayResult = document.getElementById('result');
+
+        let gameState = 'idle';
+        let startTime;
+        let timeout;
+
+        function startGame() {
+                if (gameState === "idle") {
+                    gameState = "waiting";
+                    testArea.textContent = "Wait";
+                    testArea.style.backgroundColor = "rgb(94, 96, 77)";
+                    displayResult.textContent = "Time: ...";
+
+                    const randomDelay = Math.floor(Math.random() * 3000) + 4000;
+
+                    timeout = setTimeout(() => {
+                        gameState = "clickNow";
+                        testArea.textContent = "Click!";
+                        testArea.style.backgroundColor = "rgb(219, 130, 127)";
+                        startTime = performance.now();
+                    }, randomDelay);
+
+                }
+
+                else if (gameState === "waiting") {
+                    clearTimeout(timeout);
+                    gameState = "idle";
+                    testArea.textContent = "Oh no... you clicked too early. Click to start again.";
+                    testArea.style.backgroundColor = "rgb(213, 204, 197)";
+                    displayResult.textContent = "Time:";
+                }
+
+                else if (gameState === "clickNow") {
+                    const endTime = performance.now();
+                    const finalTime = endTime - startTime;
+
+                    gameState = "idle";
+                    testArea.textContent = "Click to try again!"
+                    testArea.style.backgroundColor = "rgb(213, 204, 197)";
+                    displayResult.textContent = `Time: ${finalTime * 0.001} seconds`;
+                }
+            }
+
+    </script>
+</body>
+</html>

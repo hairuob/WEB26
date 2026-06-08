@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fortune Teller</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<style>
+    
+    #question {
+        font-size: 16px; padding: 10px 14px; text-align: center;
+        border: 2px solid rgb(0, 0, 0); border-radius: 8px; width: 320px;
+    }
+
+
+</style>
+<body>
+    <script src="js/app.js"></script>
+
+    <div class="container">
+        <ul class="nav">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="fortuneteller.html">Fortune Teller</a></li>
+            <li><a href="reactiontest.html">Reaction Test</a></li>
+            <li><a href="snackshack.html">Snack Shack</a></li>
+            <li><a href="themepark.html">Theme Park</a></li>
+        </ul>
+    </div>
+
+    <h1 class="title">Fortune Teller</h1>
+
+    <p id="fortune" class="text" style="text-align: center;"></p>
+
+    <div class="center-this">
+        <img src="images/fortunetellercat.png" height="200px" alt="Fortune Teller Cat" onclick="alert('Cat: Ouch! Do not poke me.')" style="cursor: pointer;">
+    </div>
+
+    <div style="display: flex; justify-content: center;">
+        <input type="text" id="question" placeholder="Ask a yes/no question">
+    </div>
+    <br>
+
+    <div style="display: flex; justify-content: center;">
+        <button class="button" onclick="yesorno()">Ask</button>
+    </div>
+    <br>
+
+    <p class="text" style="text-align: center;">Or</p>
+
+    <br>
+
+    <div style="display: flex; justify-content: center;">
+        <button class="button" onclick="randomfortune()">Random Fortune</button>
+    </div>
+
+    <br> <br>
+</body>
+</html>

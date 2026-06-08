@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snack Shack</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<style>
+    .og-img {
+        cursor: pointer;
+        transition: transform 0.2s;
+        padding: 50px;
+        
+    }
+    .og-img:hover {
+        transform: scale(1.05);
+    }
+    .duplicate {
+        position: absolute;
+        transition: transform 1s cubic-bezier(0.55, 0.085, 0.68, 0.53);
+        pointer-events: none;
+    }
+</style>
+<body>
+
+    <div class="container">
+        <ul class="nav">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="fortuneteller.html">Fortune Teller</a></li>
+            <li><a href="reactiontest.html">Reaction Test</a></li>
+            <li><a href="snackshack.html">Snack Shack</a></li>
+            <li><a href="themepark.html">Theme Park</a></li>
+        </ul>
+    </div>
+
+    <h1 class="title">Snack Shack</h1>
+
+    <p class="text" style="font-weight: bold;">Snack Counter: <span id="snack-count">0</span></p>
+    
+    <img src="images/snackdog.png" alt="Snack Dog" height="200px" onclick="prompt('Dog: How are the snack options? Leave a review of the Snack Shack!')" style="cursor: pointer;">
+
+    <img src="images/turtle_chips.png" alt="Turtle Chips" height="200px" class="og-img trigger-img" draggable="false">
+    <img src="images/cookie.png" alt="Cookie" height="120px" class="og-img trigger-img" draggable="false">
+    <img src="images/pocky.png" alt="Pocky" height="200px" class="og-img trigger-img" draggable="false">
+    <img src="images/pinacolada.png" alt="Pina colada" height="200px" class="og-img trigger-img" draggable="false">
+
+    
+    <script>
+        const triggerImg = document.querySelectorAll('.trigger-img');
+        const snackCounter = document.getElementById('snack-count');
+        let count = 0;
+        triggerImg.forEach(img => {
+            img.addEventListener('click', () => {
+                count = count + 1;
+                snackCounter.textContent = count;
+                const rect = img.getBoundingClientRect();
+                const clone = img.cloneNode(true);
+                clone.classList.remove('og-img', 'trigger-img')
+                clone.classList.add('duplicate');
+                clone.style.top = `${rect.top + window.scrollY+60}px`;
+                clone.style.left = `${rect.left + window.scrollX+55}px`;
+                clone.style.position = 'absolute';
+                clone.style.margin = '0';
+                document.body.appendChild(clone);
+                setTimeout(() => {
+                    const distanceToBottom = window.innerHeight - rect.top;
+                    clone.style.transform = `translateY(${distanceToBottom}px)`;
+                }, 50);
+                setTimeout(() => {
+                    clone.remove();
+                }, 1050);
+            })
+        })
+    </script>
+
+</body>
+</html>
